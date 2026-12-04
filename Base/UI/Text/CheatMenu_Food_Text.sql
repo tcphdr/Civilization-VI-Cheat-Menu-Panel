@@ -1,0 +1,16 @@
+INSERT OR REPLACE INTO LocalizedText (Tag, Language, Text) VALUES
+	('LOC_BUILDING_CHEATMENU_FOOD_P1_NAME', 'en_US', 'Cheat Food +1'),
+	('LOC_BUILDING_CHEATMENU_FOOD_P2_NAME', 'en_US', 'Cheat Food +2'),
+	('LOC_BUILDING_CHEATMENU_FOOD_P4_NAME', 'en_US', 'Cheat Food +4'),
+	('LOC_BUILDING_CHEATMENU_FOOD_P8_NAME', 'en_US', 'Cheat Food +8'),
+	('LOC_BUILDING_CHEATMENU_FOOD_P16_NAME', 'en_US', 'Cheat Food +16'),
+	('LOC_BUILDING_CHEATMENU_FOOD_P32_NAME', 'en_US', 'Cheat Food +32'),
+	('LOC_BUILDING_CHEATMENU_FOOD_P64_NAME', 'en_US', 'Cheat Food +64'),
+	('LOC_BUILDING_CHEATMENU_FOOD_N1_NAME', 'en_US', 'Cheat Food -1'),
+	('LOC_BUILDING_CHEATMENU_FOOD_N2_NAME', 'en_US', 'Cheat Food -2'),
+	('LOC_BUILDING_CHEATMENU_FOOD_N4_NAME', 'en_US', 'Cheat Food -4'),
+	('LOC_BUILDING_CHEATMENU_FOOD_N8_NAME', 'en_US', 'Cheat Food -8'),
+	('LOC_BUILDING_CHEATMENU_FOOD_N16_NAME', 'en_US', 'Cheat Food -16'),
+	('LOC_BUILDING_CHEATMENU_FOOD_N32_NAME', 'en_US', 'Cheat Food -32'),
+	('LOC_BUILDING_CHEATMENU_FOOD_N64_NAME', 'en_US', 'Cheat Food -64'),
+	('LOC_BUILDING_CHEATMENU_FOOD_DESCRIPTION', 'en_US', 'Hidden helper added by the Cheat Panel to adjust this city''s food per turn. Set it to 0 from the City tab to remove.');

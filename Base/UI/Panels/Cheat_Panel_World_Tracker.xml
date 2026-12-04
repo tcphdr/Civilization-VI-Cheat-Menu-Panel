@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="CheatPanelAddon">
+	<Grid ID="CheatPanel" Anchor="L,T" Offset="0,0" Size="296,200" Texture="Controls_DropdownPanel" Color="143,122,82,200" ConsumeMouseOver="1" Hidden="0">
+		<Box ID="PanelBG" Anchor="L,T" Offset="2,2" Size="292,196" Color="14,20,30,235"/>
+		<Container ID="TitleBar" Anchor="L,T" Offset="0,0" Size="296,28">
+			<Image Texture="Controls_GradientSmall" Anchor="L,T" Size="296,28" Color="0,0,0,255"/>
+			<Button ID="HeaderTitle" Anchor="L,T" Offset="0,0" Size="236,28" ToolTip="Click to collapse / expand">
+				<Label ID="PanelTitle" Anchor="L,C" Offset="10,0" Style="FontFlair16" Color0="208,186,140,255" Color2="106,93,69,230" SmallCaps="20" SmallCapsLeading="0" SmallCapsType="EveryWord" String="{LOC_CHEAT_MENU_HEADER:upper}"/>
+			</Button>
+			<GridButton ID="CollapseButton" Anchor="R,C" Offset="32,0" Size="26,22" Style="TabButton" FontSize="14" String="_" ToolTip="Collapse / expand"/>
+			<GridButton ID="CloseButton" Anchor="R,C" Offset="4,0" Size="26,22" Style="TabButton" FontSize="14" String="X" ToolTip="Hide the panel. Show it again with the Cheat Panel checkbox in the World Tracker menu, Ctrl+Shift+C, or your Toggle Cheat Panel key."/>
+		</Container>
+		<Box Anchor="L,T" Offset="0,28" Size="296,1" Color="143,122,82,200"/>
+		<Stack ID="BodyStack" Anchor="C,T" Offset="0,34" StackGrowth="Down" StackPadding="5">
+			<Stack ID="TabStack" Anchor="C,T" StackGrowth="Right" StackPadding="2">
+				<GridButton ID="TabEmpire" Style="TabButton" Size="48,24" FontSize="12" String="Empire"/>
+				<GridButton ID="TabCity" Style="TabButton" Size="36,24" FontSize="12" String="City"/>
+				<GridButton ID="TabUnits" Style="TabButton" Size="42,24" FontSize="12" String="Units"/>
+				<GridButton ID="TabDiplo" Style="TabButton" Size="44,24" FontSize="12" String="Diplo" ToolTip="Diplomacy"/>
+				<GridButton ID="TabRes" Style="TabButton" Size="68,24" FontSize="12" String="Resources"/>
+				<GridButton ID="TabAuto" Style="TabButton" Size="40,24" FontSize="12" String="Auto"/>
+			</Stack>
+			<Stack ID="EmpireTab" Anchor="C,T" StackGrowth="Down" StackPadding="4">
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Amount" ToolTip="Used by Gold, Faith, Envoys, Diplomatic Favor and Era Score"/>
+					<PullDown ID="AmountPulldown" Anchor="R,C" Style="PullDownBlue" Size="160,24" ScrollThreshold="300" ToolTip="Used by Gold, Faith, Envoys, Diplomatic Favor and Era Score"/>
+				</Container>
+				<Container ID="CustomAmountRow" Size="280,26" Hidden="1">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Custom amount"/>
+					<Box Anchor="R,C" Size="160,24" Color="0,0,0,200">
+						<Box Anchor="L,T" Size="160,1" Color="143,122,82,200"/>
+						<Box Anchor="L,B" Size="160,1" Color="143,122,82,200"/>
+						<EditBox ID="CustomAmountEdit" Anchor="L,C" Offset="6,0" Size="148,20" Style="FontNormal14" EditMode="1" MaxLength="9" CallOnChar="1" String="500" ToolTip="Type any whole number (1 to 999,999,999)"/>
+					</Box>
+				</Container>
+				<Stack ID="EmpireButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+			</Stack>
+			<Stack ID="CityTab" Anchor="C,T" StackGrowth="Down" StackPadding="4" Hidden="1">
+				<Container Size="280,26">
+					<GridButton ID="CityPrev" Anchor="L,C" Style="TabButton" Size="26,24" FontSize="14" String="&lt;" ToolTip="Previous city"/>
+					<PullDown ID="CityPulldown" Anchor="C,C" Style="PullDownBlue" Size="220,24" ScrollThreshold="320"/>
+					<GridButton ID="CityNext" Anchor="R,C" Style="TabButton" Size="26,24" FontSize="14" String="&gt;" ToolTip="Next city"/>
+				</Container>
+				<Label ID="CityInfoLabel" Anchor="C,T" Style="FontNormal12" Color="208,186,140,255" WrapWidth="276" String=""/>
+				<Stack ID="CityButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Cheat food / turn"/>
+					<Stack ID="FoodStepper" Anchor="R,C" StackGrowth="Right" StackPadding="2">
+						<GridButton ID="FoodMinus5" Style="TabButton" Size="30,24" FontSize="12" String="-5"/>
+						<GridButton ID="FoodMinus1" Style="TabButton" Size="26,24" FontSize="12" String="-1"/>
+						<Container Size="44,24">
+							<Label ID="FoodValue" Anchor="C,C" Style="FontNormal14" Color="255,255,255,255" String="5"/>
+						</Container>
+						<GridButton ID="FoodPlus1" Style="TabButton" Size="26,24" FontSize="12" String="+1"/>
+						<GridButton ID="FoodPlus5" Style="TabButton" Size="30,24" FontSize="12" String="+5"/>
+					</Stack>
+				</Container>
+				<Stack ID="CityFoodButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+			</Stack>
+			<Stack ID="UnitsTab" Anchor="C,T" StackGrowth="Down" StackPadding="4" Hidden="1">
+				<Label ID="UnitInfoLabel" Anchor="C,T" Style="FontNormal12" Color="208,186,140,255" WrapWidth="276" String="Target: the unit selected on the map, or pick any unit from a tile."/>
+				<Stack ID="UnitPickButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Unit"/>
+					<PullDown ID="UnitPulldown" Anchor="R,C" Style="PullDownBlue" Size="240,24" ScrollThreshold="320"/>
+				</Container>
+				<Stack ID="UnitButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+				<Box Anchor="C,T" Size="280,1" Color="143,122,82,120"/>
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Spawn"/>
+					<PullDown ID="SpawnUnitPulldown" Anchor="R,C" Style="PullDownBlue" Size="240,24" ScrollThreshold="320"/>
+				</Container>
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="For"/>
+					<PullDown ID="SpawnOwnerPulldown" Anchor="R,C" Style="PullDownBlue" Size="240,24" ScrollThreshold="320"/>
+				</Container>
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="City"/>
+					<PullDown ID="SpawnCityPulldown" Anchor="R,C" Style="PullDownBlue" Size="240,24" ScrollThreshold="320"/>
+				</Container>
+				<Label ID="SpawnInfoLabel" Anchor="C,T" Style="FontNormal12" Color="208,186,140,255" WrapWidth="276" String=""/>
+				<Stack ID="SpawnButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+			</Stack>
+			<Stack ID="DiploTab" Anchor="C,T" StackGrowth="Down" StackPadding="4" Hidden="1">
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Civ"/>
+					<PullDown ID="DiploActorPulldown" Anchor="R,C" Style="PullDownBlue" Size="240,24" ScrollThreshold="320"/>
+				</Container>
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="With"/>
+					<PullDown ID="DiploTargetPulldown" Anchor="R,C" Style="PullDownBlue" Size="240,24" ScrollThreshold="320"/>
+				</Container>
+				<Container ID="AllianceRow" Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Alliance"/>
+					<PullDown ID="AlliancePulldown" Anchor="R,C" Style="PullDownBlue" Size="220,24" ScrollThreshold="320"/>
+				</Container>
+				<Label ID="DiploInfoLabel" Anchor="C,T" Style="FontNormal12" Color="208,186,140,255" WrapWidth="276" String=""/>
+				<Stack ID="DiploButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Opinion"/>
+					<Stack ID="OpnStepper" Anchor="R,C" StackGrowth="Right" StackPadding="2">
+						<GridButton ID="OpnMinus5" Style="TabButton" Size="30,24" FontSize="12" String="-5"/>
+						<GridButton ID="OpnMinus1" Style="TabButton" Size="26,24" FontSize="12" String="-1"/>
+						<Container Size="44,24">
+							<Label ID="OpnValue" Anchor="C,C" Style="FontNormal14" Color="255,255,255,255" String="10"/>
+						</Container>
+						<GridButton ID="OpnPlus1" Style="TabButton" Size="26,24" FontSize="12" String="+1"/>
+						<GridButton ID="OpnPlus5" Style="TabButton" Size="30,24" FontSize="12" String="+5"/>
+					</Stack>
+				</Container>
+				<Stack ID="DiploOpinionButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+			</Stack>
+			<Stack ID="ResTab" Anchor="C,T" StackGrowth="Down" StackPadding="4" Hidden="1">
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Amount"/>
+					<Stack ID="ResStepper" Anchor="R,C" StackGrowth="Right" StackPadding="2">
+						<GridButton ID="ResMinus5" Style="TabButton" Size="30,24" FontSize="12" String="-5"/>
+						<GridButton ID="ResMinus1" Style="TabButton" Size="26,24" FontSize="12" String="-1"/>
+						<Container Size="44,24">
+							<Label ID="ResValue" Anchor="C,C" Style="FontNormal14" Color="255,255,255,255" String="3"/>
+						</Container>
+						<GridButton ID="ResPlus1" Style="TabButton" Size="26,24" FontSize="12" String="+1"/>
+						<GridButton ID="ResPlus5" Style="TabButton" Size="30,24" FontSize="12" String="+5"/>
+					</Stack>
+				</Container>
+				<Stack ID="ResClassButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+				<Container Size="280,26">
+					<Label Anchor="L,C" Offset="2,0" Style="FontNormal12" Color="208,186,140,255" String="Resource"/>
+					<PullDown ID="ResourcePulldown" Anchor="R,C" Style="PullDownBlue" Size="220,24" ScrollThreshold="320"/>
+				</Container>
+				<Label ID="ResourceInfoLabel" Anchor="C,T" Style="FontNormal12" Color="208,186,140,255" WrapWidth="276" String=""/>
+				<Stack ID="ResButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+			</Stack>
+			<Stack ID="AutoTab" Anchor="C,T" StackGrowth="Down" StackPadding="4" Hidden="1">
+				<Label Anchor="C,T" Style="FontNormal12" Color="208,186,140,255" WrapWidth="276" String="Automation runs at the start of each of your turns and is saved with the game. Auto-heal also triggers whenever one of your units takes damage."/>
+				<Stack ID="AutoButtons" Anchor="C,T" StackGrowth="Down" StackPadding="4"/>
+				<Label ID="ReactorInfoLabel" Anchor="C,T" Style="FontNormal12" Color="208,186,140,255" WrapWidth="276" String=""/>
+			</Stack>
+			<Box Anchor="C,T" Size="280,1" Color="143,122,82,120"/>
+			<Label ID="StatusLabel" Anchor="C,T" Style="FontNormal12" Color="170,210,170,255" WrapWidth="276" String="Ready."/>
+		</Stack>
+	</Grid>
+	<Container ID="CheatPanelStack" Size="auto,auto" Anchor="R,T">
+		<CheckBox ID="ToggleCheatPanel" Anchor="R,T" Offset="0,22" Style="WorldTrackerCheckBox" TextOffset="-5" String="Cheat Panel" WrapWidth="180" Align="Right" Hidden="0"/>
+	</Container>
+	<Instance Name="ActionRowInstance">
+		<Stack ID="Row" Anchor="C,T" StackGrowth="Right" StackPadding="4"/>
+	</Instance>
+	<Instance Name="ActionButtonInstance">
+		<GridButton ID="Button" Style="TabButton" Size="138,26" FontSize="12" TextOffset="0,1"/>
+	</Instance>
+</Context>
